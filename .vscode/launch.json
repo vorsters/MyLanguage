@@ -32,13 +32,15 @@
       "justMyCode": true
     },
     {
-      "name": "MyLanguage: Try syntax highlighting (Extension Dev Host)",
+      "name": "MyLanguage: Try syntax highlighting + diagnostics (Extension Dev Host)",
       "type": "extensionHost",
       "request": "launch",
       "args": [
         "--extensionDevelopmentPath=${workspaceFolder}/mylanguage_vscode",
         "${workspaceFolder}/mylanguage_python/samples"
-      ]
+      ],
+      "outFiles": ["${workspaceFolder}/mylanguage_vscode/out/**/*.js"],
+      "preLaunchTask": "mylanguage_vscode: compile"
     }
   ]
 }

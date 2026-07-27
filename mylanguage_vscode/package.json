@@ -1,8 +1,8 @@
 {
   "name": "mylanguage-support",
   "displayName": "MyLanguage",
-  "description": "Syntax highlighting for MyLanguage (.myl) files",
-  "version": "0.1.0",
+  "description": "Syntax highlighting and live syntax-error diagnostics for MyLanguage (.myl) files",
+  "version": "0.2.0",
   "publisher": "local",
   "engines": {
     "vscode": "^1.75.0"
@@ -10,6 +10,7 @@
   "categories": [
     "Programming Languages"
   ],
+  "main": "./out/extension.js",
   "contributes": {
     "languages": [
       {
@@ -30,6 +31,34 @@
         "scopeName": "source.myl",
         "path": "./syntaxes/myl.tmLanguage.json"
       }
-    ]
+    ],
+    "configuration": {
+      "title": "MyLanguage",
+      "properties": {
+        "mylanguage.pythonPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the Python interpreter used to run the MyLanguage language server. Defaults to <workspace>/.venv/Scripts/python.exe."
+        },
+        "mylanguage.serverScript": {
+          "type": "string",
+          "default": "",
+          "description": "Path to lsp/server.py. Defaults to <workspace>/mylanguage_python/lsp/server.py."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -w -p ./"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^10.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.2",
+    "@types/vscode": "^1.75.0",
+    "typescript": "^5.9.3"
   }
 }

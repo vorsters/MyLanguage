@@ -9,7 +9,10 @@ Two implementations of the same language/grammar live side by side:
   [README](mylanguage_python/README.md) for setup, running samples, tests, and
   how the grammar connects to the runtime).
 - [`mylanguage_vscode/`](mylanguage_vscode/) — a VSCode extension adding
-  `.myl` syntax highlighting (see its [README](mylanguage_vscode/README.md)).
+  `.myl` syntax highlighting and live syntax-error diagnostics (a language
+  server reusing `mylanguage_python`'s parser — see its
+  [README](mylanguage_vscode/README.md)). Formatting is the one piece of
+  "make a linter" not yet built.
 
 The grammar (`MyLangV4Lexer.g4` / `MyLangV4Parser.g4`) exists as two synced copies,
 one per implementation — `mylanguage_csharp/MyLanguageGrammar_ANTLR4/Grammar/` and

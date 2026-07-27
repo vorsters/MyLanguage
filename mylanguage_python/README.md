@@ -34,7 +34,8 @@ Or use the "MyLanguage: Run current .myl file" launch config in VSCode (F5 with 
 
 `tests/test_samples.py` runs every sample in `samples/` and pins down its expected
 stdout / final variables, so grammar or runtime changes that break a sample are
-caught immediately.
+caught immediately. `tests/test_diagnostics.py` covers `runtime/diagnostics.py`
+(the parse-only syntax checker behind the VSCode language server, see below).
 
 ## Regenerating the parser from the grammar
 
@@ -57,10 +58,14 @@ grammar/      MyLangV4Lexer.g4 / MyLangV4Parser.g4 — the ANTLR4 grammar (kept 
               sync with MyLanguageGrammar_ANTLR4/Grammar/ at the repo root)
 generated/    ANTLR4-generated lexer/parser/visitor (regenerate, don't hand-edit)
 runtime/      Hand-written interpreter: AST nodes (nodes.py), the tree->AST visitor
-              (visitor.py), execution context (context.py), and the run_file/
-              run_source entry points (interpreter.py)
+              (visitor.py), execution context (context.py), the run_file/
+              run_source entry points (interpreter.py), and the parse-only
+              syntax checker used by the language server (diagnostics.py)
+lsp/          The MyLanguage language server (server.py) — see "Language
+              server" below. Only needed if you're working on VSCode tooling,
+              not for running .myl programs.
 samples/      .myl sample programs (mirrors "TestMyLanguageApp/Sample Programs")
-tests/        pytest suite over samples/
+tests/        pytest suite over samples/ and diagnostics.py
 main.py       CLI entry point
 ```
 
@@ -161,6 +166,33 @@ them. That decoupling is why `runtime/` has no `generated`/antlr imports in
 `nodes.py`, and why the grammar could gain a `funcdecl` alternative under
 `statement` (see "Known language notes" below) without touching a single AST
 node class — only `visitor.py`'s `visitStatement` needed one new branch.
+
+## Language server
+
+`lsp/server.py` is a [`pygls`](https://pypi.org/project/pygls/)-based Language
+Server Protocol server that gives VSCode live red-squiggle syntax errors as
+you edit a `.myl` file — see `mylanguage_vscode/` for the VSCode client that
+talks to it. Install its one extra dependency (on top of the base runtime):
+
+```powershell
+.venv\Scripts\pip install -r mylanguage_python\requirements-lsp.txt
+```
+
+It's a thin wrapper: on `textDocument/didOpen` / `didChange` / `didSave`, it
+runs the document's text through `runtime/diagnostics.py`'s `check_source()`
+(lex + parse only, via a custom ANTLR `ErrorListener` that collects issues
+instead of printing them) and publishes the result as LSP `Diagnostic`s.
+Because it reuses the exact same generated parser the interpreter uses,
+"what VSCode flags red" and "what `main.py` refuses to run" can never drift
+apart — there's only one syntax-checking codepath in the whole project.
+
+It only catches syntax errors, not semantic ones (undefined variables/
+functions are still only caught at actual runtime) — and deliberately never
+builds the AST or evaluates anything, so it's safe to run on every keystroke.
+
+You can run it standalone (it talks LSP over stdio, so this mostly matters
+for spotting import errors early): `.venv\Scripts\python -m lsp.server` then
+Ctrl+C to stop — a real client is needed to see it do anything useful.
 
 ## Known language notes
 

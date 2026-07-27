@@ -20,3 +20,5 @@ grammar/.antlr/
 
 # VSCode extension build output (mylanguage_vscode)
 mylanguage_vscode/*.vsix
+mylanguage_vscode/out/
+mylanguage_vscode/node_modules/

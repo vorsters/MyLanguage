@@ -1,0 +1,28 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "mylanguage_vscode: compile",
+      "type": "npm",
+      "script": "compile",
+      "path": "mylanguage_vscode",
+      "group": "build",
+      "problemMatcher": "$tsc",
+      "presentation": {
+        "reveal": "silent"
+      }
+    },
+    {
+      "label": "mylanguage_vscode: watch",
+      "type": "npm",
+      "script": "watch",
+      "path": "mylanguage_vscode",
+      "isBackground": true,
+      "group": "build",
+      "problemMatcher": "$tsc-watch",
+      "presentation": {
+        "reveal": "silent"
+      }
+    }
+  ]
+}
