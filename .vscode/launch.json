@@ -1,0 +1,35 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "MyLanguage: Run current .myl file",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/mylanguage_python/main.py",
+      "args": ["${file}", "--debug"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}/mylanguage_python",
+      "justMyCode": true
+    },
+    {
+      "name": "MyLanguage: Run sample (hello.myl)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/mylanguage_python/main.py",
+      "args": ["samples/hello.myl", "--debug"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}/mylanguage_python",
+      "justMyCode": true
+    },
+    {
+      "name": "MyLanguage: pytest (all tests)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["-v"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}/mylanguage_python",
+      "justMyCode": true
+    }
+  ]
+}

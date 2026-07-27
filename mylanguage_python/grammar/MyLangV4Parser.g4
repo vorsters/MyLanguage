@@ -54,6 +54,7 @@ statement
     | blockstatement
     | ifstatement
     | whilestatement
+    | funcdecl
     ;
 
 funcdecl 

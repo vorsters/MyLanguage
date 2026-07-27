@@ -1,0 +1,17 @@
+declare program: hello
+{
+    {
+
+            print ! "hello";
+            print  ! ^"hello";
+            a := "hello a";
+            print ! a;
+            print ! ^a;
+
+            print "hello";
+            print ! "emphasis";
+
+    }
+}
+
+

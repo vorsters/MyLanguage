@@ -1,16 +1,19 @@
-bin/*
-MyLanguage.v11.suo
-obj/
-MyLanguage/bin/
-MyLanguage/packages/
-packages/
-MyLanguageImpl/bin/
-TestMyLanguageApp/bin/
-MyLanguageGrammar/bin/*
-MyLanguageGrammar_ANTLR4/bin/
-MyLanguageGrammar_ANTLR4/Grammar/*.class
-MyLanguageGrammar_ANTLR4/Grammar/*.java
-MyLanguageGrammar_ANTLR4/Grammar/*.tokens
-MyLanguageImpl_ANTLR4/bin/
-MyLanguageRuntime/bin/
-TestMyLanguage4App/bin/*
+# Visual Studio
+.vs/
+*.suo
+*.user
+
+# C# build output (mylanguage_csharp)
+mylanguage_csharp/**/bin/
+mylanguage_csharp/**/obj/
+mylanguage_csharp/packages/
+mylanguage_csharp/MyLanguageGrammar_ANTLR4/Grammar/*.class
+mylanguage_csharp/MyLanguageGrammar_ANTLR4/Grammar/*.java
+mylanguage_csharp/MyLanguageGrammar_ANTLR4/Grammar/*.tokens
+
+# Python (mylanguage_python)
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+grammar/.antlr/
