@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "mike-lischke.vscode-antlr4",
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+    "ms-python.debugpy"
+  ]
+}
