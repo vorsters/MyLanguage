@@ -1,0 +1,165 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "MyLanguage",
+  "scopeName": "source.myl",
+  "fileTypes": ["myl"],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#function-names" },
+    { "include": "#keywords" },
+    { "include": "#operators" },
+    { "include": "#punctuation" },
+    { "include": "#identifiers" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.myl",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.myl",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.myl",
+      "begin": "\"",
+      "end": "\""
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.float.myl",
+          "match": "\\b\\d+\\.\\d+\\b"
+        },
+        {
+          "name": "constant.numeric.integer.myl",
+          "match": "\\b\\d+\\b"
+        }
+      ]
+    },
+    "function-names": {
+      "patterns": [
+        {
+          "comment": "declare function: <name>",
+          "match": "\\b(declare)\\s+(function)\\s*(:)\\s*([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.other.declare.myl" },
+            "2": { "name": "keyword.other.function.myl" },
+            "3": { "name": "punctuation.separator.colon.myl" },
+            "4": { "name": "entity.name.function.declaration.myl" }
+          }
+        },
+        {
+          "comment": "declare program: <name>",
+          "match": "\\b(declare)\\s+(program)\\s*(:)\\s*([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.other.declare.myl" },
+            "2": { "name": "keyword.other.program.myl" },
+            "3": { "name": "punctuation.separator.colon.myl" },
+            "4": { "name": "entity.name.type.program.myl" }
+          }
+        },
+        {
+          "comment": "call <name>(",
+          "match": "\\b(call)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.control.call.myl" },
+            "2": { "name": "entity.name.function.call.myl" }
+          }
+        },
+        {
+          "comment": "run program <name>",
+          "match": "\\b(run)\\s+(program)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.control.run.myl" },
+            "2": { "name": "keyword.other.program.myl" },
+            "3": { "name": "entity.name.type.program.myl" }
+          }
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.myl",
+          "match": "\\b(if|then|else|while|return|call|run|end)\\b"
+        },
+        {
+          "name": "keyword.other.declaration.myl",
+          "match": "\\b(declare|program|function)\\b"
+        },
+        {
+          "name": "keyword.control.print.myl",
+          "match": "\\bprint\\b"
+        },
+        {
+          "name": "keyword.operator.logical.myl",
+          "match": "\\b(AND|OR)\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.increment.myl",
+          "match": "\\+\\+|--"
+        },
+        {
+          "name": "keyword.operator.assignment.compound.myl",
+          "match": "\\+=|-="
+        },
+        {
+          "name": "keyword.operator.assignment.myl",
+          "match": ":="
+        },
+        {
+          "name": "keyword.operator.comparison.myl",
+          "match": "==|<=|=>|>|<"
+        },
+        {
+          "name": "keyword.operator.arithmetic.myl",
+          "match": "\\+|-|\\*|/|%|\\^|`"
+        },
+        {
+          "name": "keyword.operator.emphasis.myl",
+          "match": "!"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.definition.block.myl",
+          "match": "[{}]"
+        },
+        {
+          "name": "punctuation.definition.parameters.myl",
+          "match": "[()]"
+        },
+        {
+          "name": "punctuation.separator.comma.myl",
+          "match": ","
+        },
+        {
+          "name": "punctuation.separator.colon.myl",
+          "match": ":"
+        },
+        {
+          "name": "punctuation.terminator.statement.myl",
+          "match": ";"
+        }
+      ]
+    },
+    "identifiers": {
+      "name": "variable.other.myl",
+      "match": "\\b[A-Za-z_][A-Za-z0-9_]*\\b"
+    }
+  }
+}

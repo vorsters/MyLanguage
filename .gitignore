@@ -17,3 +17,6 @@ __pycache__/
 .pytest_cache/
 *.egg-info/
 grammar/.antlr/
+
+# VSCode extension build output (mylanguage_vscode)
+mylanguage_vscode/*.vsix

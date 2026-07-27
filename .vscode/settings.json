@@ -9,8 +9,7 @@
     "${workspaceFolder}/mylanguage_python"
   ],
   "files.associations": {
-    "*.g4": "antlr",
-    "*.myl": "plaintext"
+    "*.g4": "antlr"
   },
   "files.exclude": {
     "**/generated/__pycache__": true,

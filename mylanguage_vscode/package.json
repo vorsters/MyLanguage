@@ -1,0 +1,35 @@
+{
+  "name": "mylanguage-support",
+  "displayName": "MyLanguage",
+  "description": "Syntax highlighting for MyLanguage (.myl) files",
+  "version": "0.1.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "myl",
+        "aliases": [
+          "MyLanguage",
+          "myl"
+        ],
+        "extensions": [
+          ".myl"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "myl",
+        "scopeName": "source.myl",
+        "path": "./syntaxes/myl.tmLanguage.json"
+      }
+    ]
+  }
+}

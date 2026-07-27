@@ -30,6 +30,15 @@
       "console": "integratedTerminal",
       "cwd": "${workspaceFolder}/mylanguage_python",
       "justMyCode": true
+    },
+    {
+      "name": "MyLanguage: Try syntax highlighting (Extension Dev Host)",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": [
+        "--extensionDevelopmentPath=${workspaceFolder}/mylanguage_vscode",
+        "${workspaceFolder}/mylanguage_python/samples"
+      ]
     }
   ]
 }
